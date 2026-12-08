@@ -14,7 +14,7 @@ jobs:
   parser-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build and run parser tests
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror -Isrc tests/test_proximity.cpp -o test_proximity
@@ -26,7 +26,7 @@ jobs:
       matrix:
         arch: [x64, ARM64]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Configure
         run: cmake -S . -B build -A ${{ matrix.arch }}
       - name: Build
@@ -38,7 +38,7 @@ jobs:
           "{0:N0} KB" -f ((Get-Item $exe).Length / 1KB)
           New-Item -ItemType Directory dist | Out-Null
           Copy-Item $exe "dist/PodBridge-${{ matrix.arch }}.exe"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: PodBridge-${{ matrix.arch }}
           path: dist/*.exe
@@ -48,7 +48,7 @@ jobs:
     needs: [parser-tests, windows]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           path: dist
           merge-multiple: true

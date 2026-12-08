@@ -4,7 +4,7 @@ A tiny Windows tray app that makes Apple AirPods feel at home on a Windows PC or
 
 | | |
 |---|---|
-| **Size** | One portable `.exe` (about 1 MB). No installer, no .NET, no Electron |
+| **Size** | One portable `.exe` (about 250 KB). No installer, no .NET, no Electron |
 | **Memory** | A few MB of RAM, close to 0% CPU (passive Bluetooth LE listening) |
 | **Works on** | Windows 10 (1809+) and Windows 11, x64 and ARM64 |
 

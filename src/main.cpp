@@ -2,7 +2,7 @@
 //   * battery popup when you open the AirPods case near your PC
 //   * one-click / automatic connect (no digging through Bluetooth settings)
 //   * pause media when you take a pod out, resume when you put it back
-//   * lives in the system tray, ~1 MB on disk, a few MB of RAM
+//   * lives in the system tray, ~250 KB on disk, a few MB of RAM
 #include <windows.h>
 #include <shellapi.h>
 
