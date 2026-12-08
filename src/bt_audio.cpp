@@ -6,6 +6,7 @@
 #include <bthdef.h>
 #include <cfgmgr32.h>
 #include <setupapi.h>
+#include <winioctl.h>
 // clang-format on
 
 #include <algorithm>

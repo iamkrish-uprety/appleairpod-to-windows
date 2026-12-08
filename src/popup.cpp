@@ -85,12 +85,12 @@ void Popup::Paint(HDC dc, const RECT& rc) {
     DeleteObject(bgBrush);
     SetBkMode(dc, TRANSPARENT);
 
-    HFONT title = MakeFont(S(18), FW_SEMIBOLD), small = MakeFont(S(12), FW_NORMAL),
-          value = MakeFont(S(14), FW_SEMIBOLD);
+    HFONT title = MakeFont(S(18), FW_SEMIBOLD), smallFont = MakeFont(S(12), FW_NORMAL),
+          valueFont = MakeFont(S(14), FW_SEMIBOLD);
     HGDIOBJ oldFont = SelectObject(dc, title);
 
     DrawTextAt(dc, view_.title, {S(18), S(14), rc.right - S(18), S(40)}, title, fg, DT_LEFT | DT_END_ELLIPSIS);
-    DrawTextAt(dc, view_.subtitle, {S(18), S(40), rc.right - S(18), S(60)}, small, dim, DT_LEFT | DT_END_ELLIPSIS);
+    DrawTextAt(dc, view_.subtitle, {S(18), S(40), rc.right - S(18), S(60)}, smallFont, dim, DT_LEFT | DT_END_ELLIPSIS);
 
     struct Item {
         const wchar_t* label;
@@ -110,7 +110,7 @@ void Popup::Paint(HDC dc, const RECT& rc) {
     for (int i = 0; i < count; ++i) {
         const int x = S(18) + i * colW;
         const int cx = x + colW / 2;
-        DrawTextAt(dc, items[i].label, {x, S(70), x + colW, S(88)}, small, dim, DT_CENTER);
+        DrawTextAt(dc, items[i].label, {x, S(70), x + colW, S(88)}, smallFont, dim, DT_CENTER);
 
         // Battery outline.
         const int bw = S(46), bh = S(20), bx = cx - bw / 2, by = S(92);
@@ -136,13 +136,13 @@ void Popup::Paint(HDC dc, const RECT& rc) {
 
         std::wstring text = items[i].pct ? std::to_wstring(*items[i].pct) + L"%" : L"--";
         if (items[i].charging) text = L"⚡ " + text;
-        DrawTextAt(dc, text, {x, S(116), x + colW, S(138)}, value, fg, DT_CENTER);
+        DrawTextAt(dc, text, {x, S(116), x + colW, S(138)}, valueFont, fg, DT_CENTER);
     }
 
     SelectObject(dc, oldFont);
     DeleteObject(title);
-    DeleteObject(small);
-    DeleteObject(value);
+    DeleteObject(smallFont);
+    DeleteObject(valueFont);
 }
 
 LRESULT CALLBACK Popup::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
