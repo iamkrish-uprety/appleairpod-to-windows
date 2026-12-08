@@ -183,7 +183,11 @@ void HandleEar(const ap::Status& s) {
         g.earCount = -1;
         return;
     }
-    const int now = s.InEarCount();
+    // Earbuds: "worn" = both pods in. AirPods Max: "worn" = on your head (any in-ear bit).
+    const auto* model = ap::FindModel(s.modelId);
+    const bool single = model && model->singleUnit;
+    const int full = single ? 1 : 2;
+    const int now = single ? (s.InEarCount() > 0 ? 1 : 0) : s.InEarCount();
     const ULONGLONG t = GetTickCount64();
     if (now != g.earCandidate) {
         g.earCandidate = now;
@@ -193,8 +197,8 @@ void HandleEar(const ap::Status& s) {
     if (t - g.earCandidateSince < 600 || now == g.earCount) return;  // debounce
     const int prev = g.earCount;
     g.earCount = now;
-    if (prev == 2 && now < 2) PauseMediaIfPlaying();      // a pod was taken out
-    else if (prev >= 0 && prev < 2 && now == 2) ResumeMediaIfWePaused();  // both back in
+    if (prev == full && now < full) PauseMediaIfPlaying();                   // taken out / off
+    else if (prev >= 0 && prev < full && now == full) ResumeMediaIfWePaused();  // back in / on
 }
 
 void OnAdvert(const ap::Status& s) {
@@ -206,7 +210,10 @@ void OnAdvert(const ap::Status& s) {
     if (tracking && g.status->modelId != s.modelId && s.rssi < g.settings.rssiThreshold) return;
 
     const bool appeared = !tracking;
-    const bool lidOpened = s.lidOpen && !g.lastLidOpen && !appeared;
+    // AirPods Max have no lid; that byte means something else for them.
+    const auto* model = ap::FindModel(s.modelId);
+    const bool hasLid = !(model && model->singleUnit);
+    const bool lidOpened = hasLid && s.lidOpen && !g.lastLidOpen && !appeared;
     g.status = s;
     g.lastSeen = t;
     g.lastLidOpen = s.lidOpen;

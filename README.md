@@ -16,7 +16,7 @@ A tiny Windows tray app that makes Apple AirPods feel at home on a Windows PC or
 - **Automatic pause** when you take a pod out, and resume when you put it back (works with Spotify, browsers, Media Player and anything else that shows up in the Windows media overlay).
 - **Battery in the tray tooltip**. Hover the icon to see it.
 - **Start with Windows** (optional), runs silently in the tray.
-- Supports AirPods 1/2/3/4, AirPods Pro / Pro 2, AirPods Max and Beats models that use Apple's chip.
+- Supports AirPods 1/2/3/4, AirPods Pro / Pro 2, AirPods Max and Beats models that use Apple's chip. On AirPods Max, taking them out of the Smart Case acts like opening the case, and lifting them off your head pauses media.
 
 ## Getting started
 
